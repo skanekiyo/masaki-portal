@@ -341,7 +341,8 @@ h3 {
 
 /* お知らせから絵本カードへジャンプした際、sticky ヘッダーに隠れないように */
 #ehon2,
-#ehon3 {
+#ehon3,
+#ehon4 {
   scroll-margin-top: 100px;
 }
 
