@@ -1,0 +1,599 @@
+/* ===== みんなの作品ギャラリー（pages/gallery.html 専用。他のページには読み込まない） ===== */
+
+/* hidden 属性を、display を指定した要素でも確実に効かせる */
+.gallery-section [hidden],
+.gallery-lightbox [hidden] {
+  display: none !important;
+}
+
+/* 他ページと違い上にメイン画像が無いので、紹介カードの上余白を詰める */
+.gallery-intro {
+  margin-top: 0;
+}
+
+/* --- 非公開プレビューの注意書き（ローカル表示時のみ） --- */
+.gallery-preview-notice {
+  margin: 0 0 22px;
+  padding: 14px 18px;
+  color: #7a1d1d;
+  font-weight: 700;
+  line-height: 1.7;
+  background: #fff1e8;
+  border: 2px dashed rgba(198, 40, 40, 0.55);
+  border-radius: var(--radius-md);
+}
+
+.gallery-preview-notice strong,
+.gallery-preview-badge {
+  display: inline-block;
+  margin-right: 0.6em;
+  padding: 1px 10px;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  background: var(--color-red);
+  border-radius: 999px;
+}
+
+/* --- 絞り込み（展示テーマ／ジャンル） --- */
+.gallery-filters {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.gallery-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gallery-filter-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.3;
+  background: var(--color-cream);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.gallery-filter-button:hover,
+.gallery-filter-button:focus-visible {
+  color: var(--color-red);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.2);
+}
+
+.gallery-filter-button[aria-pressed="true"] {
+  color: #ffffff;
+  background: var(--color-red);
+  border-color: var(--color-red);
+  box-shadow: 0 8px 18px rgba(198, 40, 40, 0.22);
+}
+
+.gallery-filter-button[aria-pressed="true"]:focus-visible {
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px var(--color-red);
+}
+
+.gallery-filter-count {
+  padding: 0 8px;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+}
+
+.gallery-filter-button[aria-pressed="true"] .gallery-filter-count {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.gallery-filter-genre .gallery-filter-button {
+  min-height: 38px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+}
+
+.gallery-filter-genre .gallery-filter-button[aria-pressed="false"] {
+  background: #ffffff;
+}
+
+/* --- 展示ルーム --- */
+.gallery-rooms {
+  display: grid;
+  gap: 64px;
+}
+
+.gallery-room {
+  display: grid;
+  gap: 24px;
+}
+
+/* テーマバナー：スマホは画像の下に文字欄、PCは画像左側の壁部分に文字を重ねる */
+.gallery-banner {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-cream);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.gallery-banner-image {
+  width: 100%;
+  height: auto;
+}
+
+.gallery-room-copy {
+  padding: 20px 22px 22px;
+  background: rgba(255, 250, 240, 0.96);
+}
+
+.gallery-room-copy .eyebrow {
+  margin-bottom: 6px;
+}
+
+.gallery-room-title {
+  color: var(--color-ink);
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  letter-spacing: 0.04em;
+}
+
+.gallery-room-description {
+  margin: 10px 0 0;
+  color: var(--color-body-text);
+  font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+  line-height: 1.8;
+}
+
+/* バナー画像のないテーマ用の見出し */
+.gallery-room-heading .gallery-room-copy {
+  background: #ffffff;
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 30px rgba(17, 24, 39, 0.08);
+}
+
+@media (min-width: 720px) {
+  .gallery-banner .gallery-room-copy {
+    position: absolute;
+    top: 50%;
+    left: clamp(18px, 4%, 52px);
+    width: min(36%, 400px);
+    padding: clamp(18px, 2.6vw, 32px);
+    background: rgba(255, 250, 240, 0.78);
+    border: 1px solid rgba(239, 220, 163, 0.9);
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(90, 60, 20, 0.12);
+    transform: translateY(-50%);
+  }
+}
+
+/* --- 展示壁 --- */
+.gallery-wall {
+  padding: clamp(22px, 4vw, 48px);
+  background: #fffaf0 url("../images/gallery/gallery-wall.webp") center / cover no-repeat;
+  border: 1px solid #ead8b0;
+  border-radius: 24px;
+  box-shadow: inset 0 2px 14px rgba(120, 90, 40, 0.08), 0 12px 30px rgba(17, 24, 39, 0.06);
+}
+
+/* 1点は中央に大きく、2点は2列、3点以上はPC3列・タブレット2列・スマホ1列 */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(28px, 4vw, 44px) clamp(18px, 3vw, 32px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.gallery-grid[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gallery-grid[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* --art-ratio（作品の縦横比）はJSが作品データの width/height から設定する */
+.gallery-item {
+  --art-ratio: 1.3333;
+  --art-max-h: min(400px, 58vh);
+  min-width: 0;
+}
+
+.gallery-grid[data-count="1"] .gallery-item {
+  --art-max-h: min(600px, 66vh);
+}
+
+.gallery-grid[data-count="2"] .gallery-item {
+  --art-max-h: min(480px, 60vh);
+}
+
+.gallery-art {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  margin: 0;
+}
+
+.gallery-art-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.gallery-art-button:focus-visible {
+  outline: none;
+}
+
+/* 額縁：作品の縦横比に合わせて幅を決め、画像は切らずに全体を表示する */
+.gallery-frame {
+  --mat-pad: clamp(10px, 2.1vw, 22px);
+  display: block;
+  width: min(100%, calc(var(--art-max-h) * var(--art-ratio) + (7px + var(--mat-pad)) * 2));
+  margin-inline: auto;
+  padding: 7px;
+  background: linear-gradient(135deg, #d6b78a 0%, #b18650 36%, #987044 66%, #d9ba88 100%);
+  border-radius: 3px;
+  box-shadow:
+    0 10px 24px rgba(72, 49, 26, 0.2),
+    0 2px 4px rgba(72, 49, 26, 0.14),
+    inset 0 0 0 1px rgba(73, 44, 21, 0.32);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-frame--ivory {
+  background: linear-gradient(135deg, #f8f2e5 0%, #c8bca8 63%, #f5eee3 100%);
+}
+
+.gallery-frame--dark {
+  background: linear-gradient(135deg, #665243 0%, #312821 65%, #8c6f50 100%);
+}
+
+.gallery-art-button:hover .gallery-frame,
+.gallery-art-button:focus-visible .gallery-frame {
+  transform: translateY(-3px);
+  box-shadow:
+    0 16px 32px rgba(72, 49, 26, 0.26),
+    0 2px 4px rgba(72, 49, 26, 0.14),
+    inset 0 0 0 1px rgba(73, 44, 21, 0.32);
+}
+
+.gallery-art-button:focus-visible .gallery-frame {
+  outline: 3px solid #9a6921;
+  outline-offset: 5px;
+}
+
+.gallery-mat {
+  display: block;
+  padding: var(--mat-pad);
+  background: #fffdf6;
+  box-shadow: inset 0 0 0 1px #d5cbb6, inset 0 2px 6px rgba(90, 70, 40, 0.12);
+}
+
+.gallery-mat img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--art-ratio);
+  object-fit: contain;
+  background: #f6f1e6;
+  box-shadow: 0 0 0 1px #e4ded1;
+}
+
+/* キャプション（作品名・作者・コメント） */
+.gallery-caption {
+  max-width: 36em;
+  padding: 10px 18px;
+  color: #403a31;
+  line-height: 1.6;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid #eadfc6;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(90, 70, 40, 0.06);
+}
+
+.gallery-caption-title {
+  display: block;
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.gallery-caption-meta {
+  margin: 4px 0 0;
+  color: #6b6458;
+  font-size: 0.88rem;
+}
+
+.gallery-caption-comment {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+}
+
+/* 操作できる作品（年賀カードなど）：額縁クリックまたはボタンで作品ページへ */
+.gallery-art-link {
+  cursor: pointer;
+}
+
+.gallery-art-action {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 12px 0 2px;
+}
+
+.gallery-open-note {
+  color: #6b6458;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.gallery-preview-badge-row {
+  margin: 10px 0 0;
+  color: #7a1d1d;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.gallery-preview-badge {
+  font-size: 0.76rem;
+}
+
+.gallery-empty {
+  max-width: 760px;
+}
+
+@media (max-width: 900px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .gallery-grid,
+  .gallery-grid[data-count="2"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gallery-item,
+  .gallery-grid[data-count="1"] .gallery-item,
+  .gallery-grid[data-count="2"] .gallery-item {
+    --art-max-h: 64vh;
+  }
+
+  .gallery-wall {
+    padding: 18px 12px;
+    border-radius: 18px;
+  }
+
+  .gallery-rooms {
+    gap: 48px;
+  }
+}
+
+/* ===== 拡大表示（ライトボックス） ===== */
+html.gallery-is-locked {
+  overflow: hidden;
+}
+
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  color: #ffffff;
+  background: #1a1510;
+  border: 0;
+}
+
+.gallery-lightbox::backdrop {
+  background: rgba(24, 19, 14, 0.7);
+}
+
+/* 列幅を画面幅に固定し、原寸表示でも画面からはみ出さず中でスクロールさせる */
+.gallery-lightbox[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.gallery-lightbox-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px clamp(12px, 3vw, 24px);
+}
+
+.gallery-lightbox-count {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery-lightbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.gallery-lightbox-button,
+.gallery-lightbox-nav {
+  color: #ffffff;
+  font: inherit;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.gallery-lightbox-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  line-height: 1.2;
+  border-radius: 999px;
+}
+
+.gallery-lightbox-close span {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.gallery-lightbox-button:hover,
+.gallery-lightbox-nav:hover,
+.gallery-lightbox-button:focus-visible,
+.gallery-lightbox-nav:focus-visible {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.gallery-lightbox-button:focus-visible,
+.gallery-lightbox-nav:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+
+.gallery-lightbox-stage-wrap {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.gallery-lightbox-stage {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: 0 clamp(8px, 6vw, 80px);
+  overflow: hidden;
+}
+
+.gallery-lightbox-image {
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+  object-fit: contain;
+  background: #ffffff;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+.gallery-lightbox.can-zoom .gallery-lightbox-image {
+  cursor: zoom-in;
+}
+
+/* 原寸表示：画像を実寸で表示し、縦横にスクロールして全体を見られる */
+.gallery-lightbox.is-zoomed .gallery-lightbox-stage {
+  padding: 0;
+  overflow: auto;
+}
+
+.gallery-lightbox.is-zoomed .gallery-lightbox-image {
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+
+.gallery-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.gallery-lightbox-nav::before {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.gallery-lightbox-prev {
+  left: clamp(6px, 1.5vw, 18px);
+}
+
+.gallery-lightbox-next {
+  right: clamp(6px, 1.5vw, 18px);
+}
+
+.gallery-lightbox-prev::before {
+  content: "\2039";
+}
+
+.gallery-lightbox-next::before {
+  content: "\203A";
+}
+
+.gallery-lightbox-caption {
+  max-height: 28vh;
+  padding: 12px clamp(16px, 4vw, 32px) max(16px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  text-align: center;
+}
+
+.gallery-lightbox-title {
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+  line-height: 1.4;
+}
+
+.gallery-lightbox-meta {
+  margin: 4px 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.9rem;
+}
+
+.gallery-lightbox-comment {
+  max-width: 40em;
+  margin: 8px auto 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 560px) {
+  .gallery-lightbox-button {
+    min-height: 40px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+
+  .gallery-lightbox-nav {
+    width: 44px;
+    height: 44px;
+    background: rgba(24, 19, 14, 0.55);
+  }
+}

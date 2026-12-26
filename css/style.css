@@ -469,6 +469,51 @@ h3 {
   margin-top: auto;
 }
 
+/* 5枚目「みんなの作品ギャラリー」カード：PC(4列)・タブレット(2列)では最終行の中央に、他カードと同じ幅で置く
+   （カテゴリを6枚目以降に増やすときは、このカードの配置を見直す） */
+.work-card--gallery {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - 24px * 3) / 4);
+}
+
+/* カード画像下部の余白に、見出しを文字（HTML）で重ねる */
+.work-card-media {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.work-card-media-title {
+  position: absolute;
+  top: 68%;
+  right: 8%;
+  bottom: 9%;
+  left: 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #5b3a1a;
+  /* カード幅に比例させる（cqi 非対応の古いブラウザは1行目の指定を使う） */
+  font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+  font-size: clamp(1.2rem, 10cqi, 2.4rem);
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-shadow: 0 0 8px rgba(255, 250, 240, 0.95), 0 0 2px rgba(255, 250, 240, 0.95);
+  pointer-events: none;
+}
+
+.work-card-media-title small {
+  margin-bottom: 4px;
+  color: var(--color-gold);
+  font-size: 0.48em;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+}
+
 .notice-section {
   padding: 70px 0;
   background: linear-gradient(90deg, rgba(17, 24, 39, 0.96), rgba(69, 23, 23, 0.94));
@@ -1139,6 +1184,10 @@ h3 {
   .work-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .work-card--gallery {
+    width: calc((100% - 24px) / 2);
+  }
 }
 
 @media (max-width: 860px) {
@@ -1262,6 +1311,12 @@ h3 {
 
   .work-grid {
     grid-template-columns: 1fr;
+  }
+
+  .work-card--gallery {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
   }
 
   .manga-reader {

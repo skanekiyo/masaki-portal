@@ -8,6 +8,12 @@ Thumbs.db
 /バックアップ/
 *.py
 
+# 非公開の作業用フォルダ（Cloudflare Pagesは出力先がリポジトリ全体のため、絶対にコミットしない）
+#   _private/ … 公開許可前の作品画像・プレビュー用データ（ローカル確認専用）
+#   ギャラリー制作資料_*/ … 引き継ぎ文書・素材の原本PNGなど
+/_private/
+/ギャラリー制作資料_*/
+
 # 外部（Googleドライブ）へ移した大容量ファイル（25MiB超・Cloudflare公開不可）
 /downloads/mp3/all_music.zip
 /downloads/pdf/manga1wa.pdf
