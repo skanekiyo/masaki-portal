@@ -39,6 +39,15 @@
 window.MASAKI_GALLERY = {
   themes: [
     {
+      id: "newyear",
+      label: "お正月展",
+      eyebrow: "New Year Exhibition",
+      description: "新しい一年を迎える、心温まる作品をご紹介します。",
+      banner: "images/gallery/banner-newyear.webp",
+      bannerWidth: 1672,
+      bannerHeight: 941
+    },
+    {
       id: "christmas",
       label: "クリスマス展",
       eyebrow: "Christmas Exhibition",
@@ -58,6 +67,24 @@ window.MASAKI_GALLERY = {
   },
 
   works: [
+    {
+      id: "newyear-2027-001",
+      title: "2027年 新年のご挨拶",
+      creator: null,
+      comment: "扉を開いて、正木先生、惠子先生、てるちゃん、けいちゃんと一緒に新しい年を迎えましょう。初日の出とともに、新年のご挨拶をお届けします。",
+      themes: ["newyear"],
+      genre: null,
+      date: null,
+      image: "images/gallery/exhibits/newyear-2027-001.webp",
+      width: 1080,
+      height: 1440,
+      alt: "年賀カードの最終場面。正木先生と惠子先生の前で、てるちゃんとけいちゃんが正座して新年のご挨拶をしている。上部に「2027 明けましておめでとうございます。」の文字",
+      link: "gallery/newyear-2027/index.html",
+      linkLabel: "年賀カードを開く",
+      linkNote: "※ 音楽が流れます。カードのページで「音なしで開く」も選べます。",
+      frame: "wood",
+      published: true
+    },
     {
       id: "christmas-2026-001",
       title: null,
