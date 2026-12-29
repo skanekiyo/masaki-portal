@@ -339,10 +339,11 @@ h3 {
   scroll-margin-top: 170px;
 }
 
-/* お知らせから絵本カードへジャンプした際、sticky ヘッダーに隠れないように */
+/* お知らせから絵本・動画のカードへジャンプした際、sticky ヘッダーに隠れないように */
 #ehon2,
 #ehon3,
-#ehon4 {
+#ehon4,
+#episode2 {
   scroll-margin-top: 100px;
 }
 
