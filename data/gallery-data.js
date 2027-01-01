@@ -86,6 +86,21 @@ window.MASAKI_GALLERY = {
       published: true
     },
     {
+      id: "newyear-2027-002",
+      title: null,
+      creator: null,
+      comment: null,
+      themes: ["newyear"],
+      genre: null,
+      date: null,
+      image: "images/gallery/exhibits/newyear-2027-002.webp",
+      width: 1199,
+      height: 1312,
+      alt: "羊の着ぐるみを着たペンギンのぬいぐるみが手を振る年賀状。富士山と初日の出、梅の花、門松を背景に「謹賀新年」「2027」の文字と、「本年が皆さまにとって幸せな一年となりますよう心よりお祈り申し上げます 令和九年 元旦」の挨拶文",
+      frame: "wood",
+      published: true
+    },
+    {
       id: "christmas-2026-001",
       title: null,
       creator: null,
